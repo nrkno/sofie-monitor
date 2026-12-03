@@ -1,7 +1,7 @@
 {
 	"extends": "./tsconfig.base.json",
 	"compilerOptions": {
-		// currently targeting Node 14
+		// Node >= 20 (see package.json engines)
 		"module": "commonjs",
 		"target": "es2020",
 		"types": ["node"],
