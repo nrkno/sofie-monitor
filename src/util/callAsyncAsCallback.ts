@@ -1,4 +1,4 @@
-import logger from './logger'
+import logger from './logger.js'
 
 export function callAsyncAsCallback<T>(
 	asyncMethod: (...args: any[]) => Promise<T>,

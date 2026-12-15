@@ -1,9 +1,9 @@
-import { callAsyncAsCallback } from '../util/callAsyncAsCallback'
-import { ServiceMessage } from '../data/serviceMessages/ServiceMessage'
-import logger from '../util/logger'
-import { Command } from './Command'
-import { Action } from './Processor'
-import { processors } from './processors'
+import { callAsyncAsCallback } from '../util/callAsyncAsCallback.js'
+import { ServiceMessage } from '../data/serviceMessages/ServiceMessage.js'
+import logger from '../util/logger.js'
+import { Command } from './Command.js'
+import { Action } from './Processor.js'
+import { processors } from './processors.js'
 
 export { distribute, recall }
 
@@ -42,7 +42,7 @@ function distribute(message: ServiceMessage, isUpdate = false): void {
 		if (!targetInstanceId || !messageId) {
 			logger.warn(
 				`Unable to add job for message, missing ${targetInstanceId ? 'message id' : targetInstanceId}`,
-				{ command, serviceMessage: message, instance: distribution.instance },
+				{ command, serviceMessage: message, instance: distribution.instance }
 			)
 			continue
 		}
@@ -86,7 +86,7 @@ function recall(message: ServiceMessage): void {
 		if (!targetInstanceId || !messageId) {
 			logger.warn(
 				`Unable to add job for message, missing ${targetInstanceId ? 'message id' : targetInstanceId}`,
-				{ command: Command.DELETE, serviceMessage: message, instance: distribution.instance },
+				{ command: Command.DELETE, serviceMessage: message, instance: distribution.instance }
 			)
 			continue
 		}
@@ -144,7 +144,7 @@ async function retryingExecution(job: Job): Promise<void> {
 		} else {
 			setTimeout(
 				() => callAsyncAsCallback(retryingExecution, undefined, job),
-				job.waitingTimeBeforeRetry ?? DEFAULT_JOB_WAITING_PERIOD_BEFORE_RETRY,
+				job.waitingTimeBeforeRetry ?? DEFAULT_JOB_WAITING_PERIOD_BEFORE_RETRY
 			)
 		}
 	}

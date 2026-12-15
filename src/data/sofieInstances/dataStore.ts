@@ -1,6 +1,6 @@
 import Nedb from '@seald-io/nedb'
 import { URL } from 'url'
-import { SofieInstance } from './SofieInstance'
+import { SofieInstance } from './SofieInstance.js'
 
 export { create, remove, findByURL, list, read, update, parseStored, convertToStorable }
 
@@ -109,7 +109,7 @@ async function update(instance: SofieInstance): Promise<SofieInstance> {
 				} catch (e: any) {
 					reject(`Unknown data error in stored document: ${e.message}`)
 				}
-			},
+			}
 		)
 	})
 }

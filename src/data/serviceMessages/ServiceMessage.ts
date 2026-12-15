@@ -1,4 +1,4 @@
-import { SofieInstance } from '../sofieInstances/SofieInstance'
+import { SofieInstance } from '../sofieInstances/SofieInstance.js'
 
 export { Criticality, DistributionStatus, ServiceMessage }
 

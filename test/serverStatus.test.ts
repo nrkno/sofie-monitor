@@ -4,7 +4,7 @@ import fetch from 'node-fetch'
 const { Response } = jest.requireActual('node-fetch')
 
 import request from 'supertest'
-import app from '../src/app'
+import app from '../src/app.js'
 
 import { JSDOM } from 'jsdom'
 

@@ -1,12 +1,12 @@
 import { Application, Request, Response } from 'express'
-import { getEndpoints } from '../api/coreControl/api'
-import { SubDeviceStatePayload } from '../api/coreControl/peripheralDevices'
-import { getAllInstances } from '../data/sofieInstances/api'
-import { formatDateTime } from '../lib/dateFormat'
-import { getQuerystringParamValues, getServerData } from '../lib/lib'
-import logger from '../util/logger'
+import { getEndpoints } from '../api/coreControl/api.js'
+import { SubDeviceStatePayload } from '../api/coreControl/peripheralDevices.js'
+import { getAllInstances } from '../data/sofieInstances/api.js'
+import { formatDateTime } from '../lib/dateFormat.js'
+import { getQuerystringParamValues, getServerData } from '../lib/lib.js'
+import logger from '../util/logger.js'
 import fs from 'fs'
-import { callAsyncAsCallback } from '../util/callAsyncAsCallback'
+import { callAsyncAsCallback } from '../util/callAsyncAsCallback.js'
 
 export function registerCoreControlHandler(app: Application): void {
 	app.get('/coreControl', (req, res) => callAsyncAsCallback(getHandler, undefined, req, res))
@@ -23,19 +23,19 @@ if (process.env.CONTROL_SUB_DEVICES_CONFIG_PATH) {
 
 		rk5rk6SubDevicesToEnableDisable.rk5.disablePayloads = createPeripheralSubDevicePayloads(
 			rk5rk6SubDevicesToEnableDisable.rk5,
-			false,
+			false
 		)
 		rk5rk6SubDevicesToEnableDisable.rk5.enablePayloads = createPeripheralSubDevicePayloads(
 			rk5rk6SubDevicesToEnableDisable.rk5,
-			true,
+			true
 		)
 		rk5rk6SubDevicesToEnableDisable.rk6.disablePayloads = createPeripheralSubDevicePayloads(
 			rk5rk6SubDevicesToEnableDisable.rk6,
-			false,
+			false
 		)
 		rk5rk6SubDevicesToEnableDisable.rk6.enablePayloads = createPeripheralSubDevicePayloads(
 			rk5rk6SubDevicesToEnableDisable.rk6,
-			true,
+			true
 		)
 	} catch (e) {
 		logger.error(`Failed to load list of sub-devices to control: ${e}`)

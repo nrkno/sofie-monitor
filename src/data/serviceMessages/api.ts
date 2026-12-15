@@ -1,10 +1,10 @@
 import { URL } from 'url'
-import { distribute, recall } from '../../distribution/api'
-import logger from '../../util/logger'
-import { getAllInstances } from '../sofieInstances/api'
-import { SofieInstance } from '../sofieInstances/SofieInstance'
-import { create, list, read, update } from './dataStore'
-import { Criticality, ServiceMessage } from './ServiceMessage'
+import { distribute, recall } from '../../distribution/api.js'
+import logger from '../../util/logger.js'
+import { getAllInstances } from '../sofieInstances/api.js'
+import { SofieInstance } from '../sofieInstances/SofieInstance.js'
+import { create, list, read, update } from './dataStore.js'
+import { Criticality, ServiceMessage } from './ServiceMessage.js'
 
 export { createServiceMessage, getAllMessages, getMessage, removeServiceMessage, updateServiceMessage }
 
@@ -21,7 +21,7 @@ export { createServiceMessage, getAllMessages, getMessage, removeServiceMessage,
 async function createServiceMessage(
 	criticality: Criticality,
 	message: string,
-	targetHosts: Array<string>,
+	targetHosts: Array<string>
 ): Promise<ServiceMessage> {
 	const instances = await getInstancesFromTargetHosts(targetHosts)
 	logger.debug(`Got ${instances.length} instances from ${targetHosts.length} target hosts`, {

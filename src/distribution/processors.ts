@@ -1,9 +1,9 @@
-import { createMessage, recallMessage, SofieCoreAgentError } from '../agents/sofie-core/sofieCoreAgent'
-import * as messageStore from '../data/serviceMessages/dataStore'
-import * as instanceStore from '../data/sofieInstances/dataStore'
-import logger from '../util/logger'
-import { Command } from './Command'
-import { ProcessingError, Processor } from './Processor'
+import { createMessage, recallMessage, SofieCoreAgentError } from '../agents/sofie-core/sofieCoreAgent.js'
+import * as messageStore from '../data/serviceMessages/dataStore.js'
+import * as instanceStore from '../data/sofieInstances/dataStore.js'
+import logger from '../util/logger.js'
+import { Command } from './Command.js'
+import { ProcessingError, Processor } from './Processor.js'
 
 export { processors }
 
@@ -81,7 +81,7 @@ processors[Command.DELETE] = {
 			const message = await messageStore.read(messageId)
 			if (!message) {
 				logger.debug(
-					`Aborted recall of message ${messageId} from ${targetInstanceId}, message is not in datastore`,
+					`Aborted recall of message ${messageId} from ${targetInstanceId}, message is not in datastore`
 				)
 				return
 			}

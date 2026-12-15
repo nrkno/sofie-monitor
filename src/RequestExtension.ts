@@ -1,4 +1,4 @@
-import { SofieInstance } from './data/sofieInstances/SofieInstance'
+import type { SofieInstance } from './data/sofieInstances/SofieInstance.js'
 
 export interface RequestWithTimer extends Express.Request {
 	refreshTimer?: number

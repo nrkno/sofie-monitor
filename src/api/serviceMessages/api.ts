@@ -1,17 +1,17 @@
 import { Application, Request, Response } from 'express'
-import { callAsyncAsCallback } from '../../util/callAsyncAsCallback'
-import { getMessage as getMessageFromInstance } from '../../agents/sofie-core/sofieCoreAgent'
+import { callAsyncAsCallback } from '../../util/callAsyncAsCallback.js'
+import { getMessage as getMessageFromInstance } from '../../agents/sofie-core/sofieCoreAgent.js'
 import {
 	createServiceMessage,
 	getAllMessages,
 	getMessage,
 	removeServiceMessage,
 	updateServiceMessage,
-} from '../../data/serviceMessages/api'
-import { remove, update } from '../../data/serviceMessages/dataStore'
-import { DistributionStatus, ServiceMessage } from '../../data/serviceMessages/ServiceMessage'
-import logger from '../../util/logger'
-import { EndpointDescription } from '../api'
+} from '../../data/serviceMessages/api.js'
+import { remove, update } from '../../data/serviceMessages/dataStore.js'
+import { DistributionStatus, ServiceMessage } from '../../data/serviceMessages/ServiceMessage.js'
+import logger from '../../util/logger.js'
+import { EndpointDescription } from '../api.js'
 
 export { getEndpoints, registerServiceMessageApiHandlers }
 
@@ -32,7 +32,7 @@ function registerServiceMessageApiHandlers(app: Application, rootPath: string): 
 	endpoints.read = { path, method: 'GET', useId: true }
 
 	app.post(`${path}/refreshPublishStates/:id`, (req, res) =>
-		callAsyncAsCallback(refreshPublishStatesHandler, undefined, req, res),
+		callAsyncAsCallback(refreshPublishStatesHandler, undefined, req, res)
 	)
 
 	endpoints.refreshPublishStates = {

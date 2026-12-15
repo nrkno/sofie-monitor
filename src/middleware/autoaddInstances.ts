@@ -1,10 +1,10 @@
 import { Request, Response, NextFunction } from 'express'
 import { URL } from 'url'
-import { addInstance, getInstanceByHost } from '../data/sofieInstances/api'
-import { SofieInstance } from '../data/sofieInstances/SofieInstance'
-import { getQuerystringParamValues } from '../lib/lib'
-import { RequestWithInstances } from '../RequestExtension'
-import logger from '../util/logger'
+import { addInstance, getInstanceByHost } from '../data/sofieInstances/api.js'
+import { SofieInstance } from '../data/sofieInstances/SofieInstance.js'
+import { getQuerystringParamValues } from '../lib/lib.js'
+import type { RequestWithInstances } from '../RequestExtension.js'
+import logger from '../util/logger.js'
 
 export { addInstancesFromQuerystringParam }
 
@@ -23,7 +23,7 @@ export { addInstancesFromQuerystringParam }
 async function addInstancesFromQuerystringParam(
 	req: RequestWithInstances,
 	_res: Response,
-	next: NextFunction,
+	next: NextFunction
 ): Promise<void> {
 	try {
 		const hosts = []
@@ -37,7 +37,7 @@ async function addInstancesFromQuerystringParam(
 			try {
 				const instance = await getOrCreateInstance(host)
 				req.instances.push(instance)
-			} catch (error) {
+			} catch {
 				logger.warn(`Can't get data for Sofie Instance ${host}, unable to add to instance register`)
 			}
 		}

@@ -1,7 +1,7 @@
 import { Request, Response } from 'express'
-import { RequestWithTimer } from '../RequestExtension.d'
-import { getQuerystringParamValues, getServerData } from '../lib/lib'
-import { getAllInstances } from '../data/sofieInstances/api'
+import type { RequestWithTimer } from '../RequestExtension.js'
+import { getQuerystringParamValues, getServerData } from '../lib/lib.js'
+import { getAllInstances } from '../data/sofieInstances/api.js'
 
 function parseServerResponsesToStatusMessages(resp: any): any {
 	if (resp.error) {

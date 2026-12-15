@@ -1,8 +1,8 @@
 import { Request, Response } from 'express'
 import semver from 'semver'
-import { getAllInstances } from '../data/sofieInstances/api'
-import { getQuerystringParamValues, getServerData } from '../lib/lib'
-import { RequestWithTimer } from '../RequestExtension'
+import { getAllInstances } from '../data/sofieInstances/api.js'
+import { getQuerystringParamValues, getServerData } from '../lib/lib.js'
+import type { RequestWithTimer } from '../RequestExtension.js'
 
 interface Versions {
 	[versionName: string]: {
