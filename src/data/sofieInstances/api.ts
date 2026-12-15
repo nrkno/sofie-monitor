@@ -1,7 +1,7 @@
 import { URL } from 'url'
-import { getServerHealth } from '../../lib/lib'
-import { create, findByURL, list, read, remove, update } from './dataStore'
-import { SofieInstance } from './SofieInstance'
+import { getServerHealth } from '../../lib/lib.js'
+import { create, findByURL, list, read, remove, update } from './dataStore.js'
+import { SofieInstance } from './SofieInstance.js'
 
 export {
 	addInstance,

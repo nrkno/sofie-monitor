@@ -1,5 +1,5 @@
 import { Application, Request, Response } from 'express'
-import { callAsyncAsCallback } from '../../util/callAsyncAsCallback'
+import { callAsyncAsCallback } from '../../util/callAsyncAsCallback.js'
 import { URL } from 'url'
 import {
 	addInstance,
@@ -7,9 +7,9 @@ import {
 	getInstance,
 	getInstanceByHost,
 	refreshFromServer,
-} from '../../data/sofieInstances/api'
-import logger from '../../util/logger'
-import { EndpointDescription } from '../api'
+} from '../../data/sofieInstances/api.js'
+import logger from '../../util/logger.js'
+import { EndpointDescription } from '../api.js'
 
 export { getEndpoints, registerSofieInstancesApiHandlers }
 

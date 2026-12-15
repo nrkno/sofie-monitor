@@ -1,4 +1,0 @@
-dist
-node_modules
-src/public/js/lib
-copyStaticAssets.ts

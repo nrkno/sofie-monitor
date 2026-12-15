@@ -1,12 +1,7 @@
-// eslint-disable-next-line node/no-missing-import
 import { findParent } from './utils/dom.js'
-// eslint-disable-next-line node/no-missing-import
 import { init as initServiceMessages } from './views/serviceMessages/serviceMessages-client.js'
-// eslint-disable-next-line node/no-missing-import
 import './views/sofieInstances/sofieInstances-client.js'
-// eslint-disable-next-line node/no-missing-import
 import './views/coreControl/coreControl-client.js'
-// eslint-disable-next-line node/no-missing-import
 import { callAsyncAsCallback } from './utils/callAsyncAsCallback.js'
 
 if (document.forms.namedItem('post-service-message')) {

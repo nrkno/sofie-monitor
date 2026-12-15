@@ -3,6 +3,7 @@
 	"compilerOptions": {
 		"rootDir": ".",
 		"module": "esnext",
+		"moduleResolution": "bundler",
 		"target": "esnext",
 		"outDir": "../../dist/public",
 		"lib": ["DOM"]

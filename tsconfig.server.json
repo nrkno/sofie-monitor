@@ -1,8 +1,8 @@
 {
 	"extends": "./tsconfig.base.json",
 	"compilerOptions": {
-		// currently targeting Node 14
-		"module": "commonjs",
+		// CommonJS output (package.json has no "type": "module")
+		"module": "Node16",
 		"target": "es2020",
 		"types": ["node"],
 		"outDir": "dist"

@@ -1,7 +1,7 @@
 import { Application } from 'express'
-import { registerCoreControlApiHandlers } from './coreControl/api'
-import { registerServiceMessageApiHandlers } from './serviceMessages/api'
-import { registerSofieInstancesApiHandlers } from './sofieInstances/api'
+import { registerCoreControlApiHandlers } from './coreControl/api.js'
+import { registerServiceMessageApiHandlers } from './serviceMessages/api.js'
+import { registerSofieInstancesApiHandlers } from './sofieInstances/api.js'
 
 export { EndpointDescription, registerApiHandlers }
 

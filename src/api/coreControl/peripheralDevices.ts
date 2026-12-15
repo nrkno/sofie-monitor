@@ -1,6 +1,6 @@
 import { Request, Response } from 'express'
-import { sendUserActionApiPostRequest } from '../../agents/sofie-core/sofieCoreAgent'
-import logger from '../../util/logger'
+import { sendUserActionApiPostRequest } from '../../agents/sofie-core/sofieCoreAgent.js'
+import logger from '../../util/logger.js'
 
 export interface SofieSubDeviceState {
 	enabled: boolean
@@ -61,7 +61,7 @@ async function setPeripheralSubDeviceState(
 	href: string,
 	peripheralDeviceId: string,
 	subDeviceId: string,
-	desiredState: SofieSubDeviceState,
+	desiredState: SofieSubDeviceState
 ) {
 	const actionPath = `/disablePeripheralSubDevice/restApi/${peripheralDeviceId}/${subDeviceId}/${desiredState.enabled}`
 

@@ -1,7 +1,7 @@
 import Nedb from '@seald-io/nedb'
 import { URL } from 'url'
-import logger from '../../util/logger'
-import { DistributionStatus, ServiceMessage } from './ServiceMessage'
+import logger from '../../util/logger.js'
+import { DistributionStatus, ServiceMessage } from './ServiceMessage.js'
 
 export { create, remove, list, read, update }
 
@@ -89,7 +89,7 @@ async function update(message: ServiceMessage): Promise<ServiceMessage> {
 				} catch (e: any) {
 					reject(`Unknown data error in stored document: ${e.message}`)
 				}
-			},
+			}
 		)
 	})
 }

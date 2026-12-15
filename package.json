@@ -36,9 +36,9 @@
 		"debug": "yarn build && yarn watch-debug",
 		"serve-debug": "nodemon --inspect dist/server.js",
 		"watch-debug": "concurrently -k -p \"[{name}]\" -n \"Sass,TypeScript,Node\" -c \"yellow.bold,cyan.bold,green.bold\" \"yarn watch-sass\" \"yarn watch-server\" \"yarn watch-client\" \"yarn serve-debug\"",
-		"prepare": "husky install",
-		"lint:raw": "eslint --ext .ts --ext .js --ext .tsx --ext .jsx",
-		"lint": "yarn lint:raw ./src",
+		"prepare": "husky",
+		"lint:raw": "eslint",
+		"lint": "yarn lint:raw .",
 		"lint-fix": "yarn lint --fix",
 		"validate:dependencies": "yarn audit --groups dependencies && yarn license-validate",
 		"license-validate": "yarn sofie-licensecheck --allowPackages=\"caniuse-lite@1.0.30001297;rx@2.3.24\""
@@ -57,7 +57,7 @@
 		"winston": "^3.10.0"
 	},
 	"devDependencies": {
-		"@sofie-automation/code-standard-preset": "^2.5.1",
+		"@sofie-automation/code-standard-preset": "^3.2.2",
 		"@types/body-parser": "^1.19.2",
 		"@types/compression": "^1.7.2",
 		"@types/express": "^4.17.17",
@@ -70,15 +70,21 @@
 		"@types/supertest": "^6.0.2",
 		"concurrently": "^8.2.0",
 		"cross-env": "^7.0.3",
+		"eslint": "^9",
+		"husky": "^9",
 		"jest": "^29.6.2",
 		"jsdom": "^24.0.0",
+		"lint-staged": "^15",
 		"nodemon": "^3.0.1",
 		"prettier": "3.2.5",
 		"sass": "^1.88.0",
 		"supertest": "^6.3.3",
 		"ts-jest": "^29.4.15",
 		"ts-node": "^10.9.1",
-		"typescript": "~5.3.3"
+		"typescript": "~5.7"
+	},
+	"resolutions": {
+		"@vitest/eslint-plugin": "1.6.27"
 	},
 	"prettier": "@sofie-automation/code-standard-preset/.prettierrc.json",
 	"lint-staged": {

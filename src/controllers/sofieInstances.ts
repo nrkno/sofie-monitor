@@ -1,11 +1,11 @@
 import { Application, Request, Response } from 'express'
-import { callAsyncAsCallback } from '../util/callAsyncAsCallback'
-import logger from '..//util/logger'
-import { getEndpoints } from '../api/sofieInstances/api'
-import { getAllInstances } from '../data/sofieInstances/api'
-import { getQuerystringParamValues, getServerData } from '../lib/lib'
-import { addInstancesFromQuerystringParam } from '../middleware/autoaddInstances'
-import { RequestWithInstances } from '../RequestExtension'
+import { callAsyncAsCallback } from '../util/callAsyncAsCallback.js'
+import logger from '..//util/logger.js'
+import { getEndpoints } from '../api/sofieInstances/api.js'
+import { getAllInstances } from '../data/sofieInstances/api.js'
+import { getQuerystringParamValues, getServerData } from '../lib/lib.js'
+import { addInstancesFromQuerystringParam } from '../middleware/autoaddInstances.js'
+import type { RequestWithInstances } from '../RequestExtension.js'
 
 export { formName, registerSofieInstancesHandler }
 
@@ -17,7 +17,7 @@ function registerSofieInstancesHandler(app: Application): void {
 		(req, res, next) => {
 			callAsyncAsCallback(addInstancesFromQuerystringParam, undefined, req as RequestWithInstances, res, next)
 		},
-		(req, res) => callAsyncAsCallback(getHandler, undefined, req, res),
+		(req, res) => callAsyncAsCallback(getHandler, undefined, req, res)
 	)
 	logger.debug('registered sofieInstances route')
 }

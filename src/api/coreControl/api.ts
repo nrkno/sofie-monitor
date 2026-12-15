@@ -1,8 +1,8 @@
 import { Application } from 'express'
-import { callAsyncAsCallback } from '../../util/callAsyncAsCallback'
-import logger from '../../util/logger'
-import { EndpointDescription } from '../api'
-import { setPeripheralSubDeviceStateHandler } from './peripheralDevices'
+import { callAsyncAsCallback } from '../../util/callAsyncAsCallback.js'
+import logger from '../../util/logger.js'
+import { EndpointDescription } from '../api.js'
+import { setPeripheralSubDeviceStateHandler } from './peripheralDevices.js'
 
 const PATHNAME = 'coreControl'
 const endpoints: { [index: string]: EndpointDescription } = {}

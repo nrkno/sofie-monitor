@@ -1,6 +1,4 @@
-// eslint-disable-next-line node/no-missing-import
 import { callAsyncAsCallback } from '../../utils/callAsyncAsCallback.js'
-// eslint-disable-next-line node/no-missing-import
 import { findParent } from '../../utils/dom.js'
 
 export { init }

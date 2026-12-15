@@ -1,12 +1,12 @@
 import { Application, Request, Response } from 'express'
-import logger from '../util/logger'
-import { getEndpoints } from '../api/serviceMessages/api'
-import { getAllMessages } from '../data/serviceMessages/api'
-import { Criticality } from '../data/serviceMessages/ServiceMessage'
-import { getAllInstances } from '../data/sofieInstances/api'
-import { formatDateTime } from '../lib/dateFormat'
-import { getQuerystringParamValues, getServerData } from '../lib/lib'
-import { callAsyncAsCallback } from '../util/callAsyncAsCallback'
+import logger from '../util/logger.js'
+import { getEndpoints } from '../api/serviceMessages/api.js'
+import { getAllMessages } from '../data/serviceMessages/api.js'
+import { Criticality } from '../data/serviceMessages/ServiceMessage.js'
+import { getAllInstances } from '../data/sofieInstances/api.js'
+import { formatDateTime } from '../lib/dateFormat.js'
+import { getQuerystringParamValues, getServerData } from '../lib/lib.js'
+import { callAsyncAsCallback } from '../util/callAsyncAsCallback.js'
 
 export function registerGlobalMessageFormhandler(app: Application): void {
 	app.get('/globalMessageForm', (req, res) => callAsyncAsCallback(getHandler, undefined, req, res))
@@ -40,7 +40,7 @@ async function getHandler(req: Request, res: Response): Promise<void> {
 }
 
 function translateCriticalityToBootstrapContext(criticality: string) {
-	switch (Number(criticality)) {
+	switch (Number(criticality) as Criticality) {
 		case Criticality.CRITICAL:
 			return 'danger'
 		case Criticality.WARNING:
