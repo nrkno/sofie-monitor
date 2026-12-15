@@ -1,5 +1,5 @@
-import { cp } from 'shelljs'
+import { cpSync } from 'fs'
 
-cp('-R', 'src/public/js/lib', 'dist/public/js/')
-cp('-R', 'src/public/fonts', 'dist/public/')
-cp('-R', 'src/public/images', 'dist/public/')
+cpSync('src/public/js/lib', 'dist/public/js/lib', { recursive: true })
+cpSync('src/public/fonts', 'dist/public/fonts', { recursive: true })
+cpSync('src/public/images', 'dist/public/images', { recursive: true })
