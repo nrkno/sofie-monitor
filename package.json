@@ -2,7 +2,7 @@
 	"name": "sofie-monitor",
 	"version": "0.3.0",
 	"engines": {
-		"node": ">= 26"
+		"node": ">= 26.15.1"
 	},
 	"files": [
 		"src",
